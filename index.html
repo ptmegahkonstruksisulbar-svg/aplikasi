@@ -13,8 +13,8 @@
     
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; overflow-x: hidden; }
-        .app-container { max-width: 480px; margin: 0 auto; background: white; min-height: 100vh; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.05); overflow-x: hidden; }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .app-container { margin: 0 auto; min-height: 100vh; position: relative; }
         
         .view-section { display: none; padding-bottom: 110px !important; animation: fadeIn 0.3s ease-in-out; }
         .view-section.active { display: block; }
@@ -37,8 +37,9 @@
 
 <div id="toast" class="toast">Notifikasi</div>
 
-<div class="app-container">
-    <!-- Header Utama -->
+<!-- Container dengan lebar responsif -->
+<div class="app-container w-full max-w-md md:max-w-3xl lg:max-w-5xl transition-all duration-300 bg-[#f8fafc] shadow-[0_0_20px_rgba(0,0,0,0.05)] lg:bg-transparent lg:shadow-none">
+    
     <header class="bg-blue-600 text-white p-4 sticky top-0 z-40 shadow-md">
         <div class="flex justify-between items-center">
             <h1 class="text-xl font-bold tracking-wide" id="header-title">Dashboard</h1>
@@ -75,9 +76,8 @@
             <p class="text-[9px] text-blue-200 mt-2 border-t border-blue-400/30 pt-2 relative z-10"><i class="fas fa-chevron-down mr-1"></i>Klik lihat semua rincian gabungan</p>
         </div>
         
-        <!-- Grid Kategori -->
         <h3 class="font-semibold text-gray-700 mb-3 flex items-center"><i class="fas fa-wallet text-blue-500 mr-2"></i>Rincian Kategori</h3>
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
             <div onclick="toggleDashboardDetail('material')" class="bg-white p-4 rounded-xl shadow border border-gray-100 relative overflow-hidden group cursor-pointer active:scale-95 transition-all hover:border-orange-200">
                 <div class="absolute -right-2 -bottom-2 opacity-10"><i class="fas fa-boxes text-5xl"></i></div>
                 <div class="text-orange-500 mb-2"><i class="fas fa-boxes fa-lg"></i></div>
@@ -92,15 +92,15 @@
                 <p class="font-bold text-gray-800 relative z-10" id="dash-total-gaji">Rp 0</p>
             </div>
             
-            <div onclick="toggleDashboardDetail('bahan')" class="bg-white p-4 rounded-xl shadow border border-gray-100 col-span-2 flex items-center justify-between relative overflow-hidden group cursor-pointer active:scale-95 transition-all hover:border-purple-200">
+            <div onclick="toggleDashboardDetail('bahan')" class="bg-white p-4 rounded-xl shadow border border-gray-100 col-span-2 md:col-span-1 flex items-center justify-between relative overflow-hidden group cursor-pointer active:scale-95 transition-all hover:border-purple-200">
                 <div class="absolute -right-2 -top-2 opacity-10"><i class="fas fa-hammer text-6xl"></i></div>
                 <div class="relative z-10 w-full">
-                    <div class="flex justify-between items-center w-full">
+                    <div class="flex justify-between items-center w-full md:flex-col md:items-start">
                         <div>
                             <div class="text-purple-500 mb-2"><i class="fas fa-hammer fa-lg"></i></div>
                             <p class="text-xs text-gray-500">Bahan Lainnya</p>
                         </div>
-                        <p class="font-bold text-gray-800 text-xl text-right" id="dash-total-bahan">Rp 0</p>
+                        <p class="font-bold text-gray-800 text-xl text-right md:text-left md:mt-1" id="dash-total-bahan">Rp 0</p>
                     </div>
                 </div>
             </div>
@@ -110,181 +110,206 @@
         <div id="wrap-detail-semua" class="hidden mt-6 animate-[fadeIn_0.3s_ease-in-out]">
             <h3 class="font-semibold text-gray-700 mb-3 flex items-center"><i class="fas fa-list-alt text-blue-500 mr-2"></i>Rincian Semua Pengeluaran</h3>
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-2 mb-4">
-                <div id="dash-detail-semua" class="divide-y divide-gray-50"></div>
+                <div id="dash-detail-semua" class="grid grid-cols-1 lg:grid-cols-2 gap-2"></div>
             </div>
         </div>
 
         <div id="wrap-detail-material" class="hidden mt-6 animate-[fadeIn_0.3s_ease-in-out]">
             <h3 class="font-semibold text-gray-700 mb-3 flex items-center"><i class="fas fa-boxes text-orange-500 mr-2"></i>Rincian Material</h3>
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-2 mb-4"><div id="dash-detail-material" class="divide-y divide-gray-50"></div></div>
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-2 mb-4"><div id="dash-detail-material" class="grid grid-cols-1 lg:grid-cols-2 gap-2"></div></div>
         </div>
         <div id="wrap-detail-gaji" class="hidden mt-6 animate-[fadeIn_0.3s_ease-in-out]">
             <h3 class="font-semibold text-gray-700 mb-3 flex items-center"><i class="fas fa-users text-green-500 mr-2"></i>Rincian Gaji</h3>
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-2 mb-4"><div id="dash-detail-gaji" class="divide-y divide-gray-50"></div></div>
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-2 mb-4"><div id="dash-detail-gaji" class="grid grid-cols-1 lg:grid-cols-2 gap-2"></div></div>
         </div>
         <div id="wrap-detail-bahan" class="hidden mt-6 animate-[fadeIn_0.3s_ease-in-out]">
             <h3 class="font-semibold text-gray-700 mb-3 flex items-center"><i class="fas fa-hammer text-purple-500 mr-2"></i>Rincian Bahan</h3>
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-2 mb-4"><div id="dash-detail-bahan" class="divide-y divide-gray-50"></div></div>
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-2 mb-4"><div id="dash-detail-bahan" class="grid grid-cols-1 lg:grid-cols-2 gap-2"></div></div>
         </div>
     </main>
 
     <main id="view-transaksi" class="view-section p-4">
-        <!-- Form Transaksi Terpadu -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6 relative overflow-hidden">
-            <div id="trx-indicator" class="absolute top-0 left-0 w-1 h-full bg-orange-500 transition-colors duration-300"></div>
-            
-            <!-- Tab Kategori Transaksi -->
-            <div class="flex gap-2 mb-4 bg-gray-50 p-1 rounded-lg">
-                <button type="button" id="tab-trx-material" onclick="setTrxType('material')" class="flex-1 py-1.5 text-[11px] font-bold rounded-md bg-white shadow-sm transition-all border text-orange-600 border-orange-200">Material</button>
-                <button type="button" id="tab-trx-gaji" onclick="setTrxType('gaji')" class="flex-1 py-1.5 text-[11px] font-semibold rounded-md text-gray-500 hover:bg-gray-100 transition-all border border-transparent">Gaji</button>
-                <button type="button" id="tab-trx-bahan" onclick="setTrxType('bahan')" class="flex-1 py-1.5 text-[11px] font-semibold rounded-md text-gray-500 hover:bg-gray-100 transition-all border border-transparent">Bahan</button>
-            </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Kolom Kiri: Form Input -->
+            <div class="lg:col-span-5">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6 relative overflow-hidden">
+                    <div id="trx-indicator" class="absolute top-0 left-0 w-1 h-full bg-orange-500 transition-colors duration-300"></div>
+                    
+                    <div class="flex gap-2 mb-4 bg-gray-50 p-1 rounded-lg">
+                        <button type="button" id="tab-trx-material" onclick="setTrxType('material')" class="flex-1 py-1.5 text-[11px] font-bold rounded-md bg-white shadow-sm transition-all border text-orange-600 border-orange-200">Material</button>
+                        <button type="button" id="tab-trx-gaji" onclick="setTrxType('gaji')" class="flex-1 py-1.5 text-[11px] font-semibold rounded-md text-gray-500 hover:bg-gray-100 transition-all border border-transparent">Gaji</button>
+                        <button type="button" id="tab-trx-bahan" onclick="setTrxType('bahan')" class="flex-1 py-1.5 text-[11px] font-semibold rounded-md text-gray-500 hover:bg-gray-100 transition-all border border-transparent">Bahan</button>
+                    </div>
 
-            <h3 class="font-semibold mb-3 border-b pb-2 text-gray-800 flex items-center"><i id="trx-icon" class="fas fa-boxes text-orange-500 mr-2 transition-colors duration-300"></i><span id="trx-title">Input Material</span></h3>
+                    <h3 class="font-semibold mb-3 border-b pb-2 text-gray-800 flex items-center"><i id="trx-icon" class="fas fa-boxes text-orange-500 mr-2 transition-colors duration-300"></i><span id="trx-title">Input Material</span></h3>
+                    
+                    <form id="form-trx" onsubmit="handleTrxSubmit(event)">
+                        <div class="mb-3">
+                            <label class="block text-xs text-gray-500 mb-1">Tanggal *</label>
+                            <input type="date" id="trx-date" required class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-gray-50 focus:bg-white transition-colors">
+                        </div>
+                        <div class="mb-3">
+                            <label class="block text-xs text-gray-500 mb-1">Lokasi Proyek <span class="text-[10px] text-gray-400 font-normal">(Opsional)</span></label>
+                            <input type="text" list="datalist-locations" id="trx-location" placeholder="Ketik atau pilih lokasi..." class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-gray-50 focus:bg-white transition-colors">
+                        </div>
+                        <div class="mb-4">
+                            <label id="label-trx-name" class="block text-xs text-gray-500 mb-1">Nama Material <span class="text-[10px] text-gray-400 font-normal">(Opsional)</span></label>
+                            <input type="text" id="trx-name" list="datalist-materials" placeholder="Ketik atau pilih..." class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-gray-50 focus:bg-white transition-colors">
+                        </div>
+                        
+                        <!-- Kalkulator Cerdas 3 Arah -->
+                        <div id="wrap-trx-calc" class="grid grid-cols-3 gap-2 mb-4">
+                            <div>
+                                <label class="block text-[10px] text-gray-500 mb-1">Jumlah</label>
+                                <input type="number" step="any" id="trx-qty" placeholder="Cth: 5" class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-gray-50 focus:bg-white transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-gray-500 mb-1">Harga Satuan</label>
+                                <input type="number" id="trx-price" min="0" class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-gray-50 focus:bg-white transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-semibold text-gray-700 mb-1">Total Harga</label>
+                                <input type="number" id="trx-total" min="0" class="w-full border border-orange-200 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-500 outline-none bg-orange-50 focus:bg-white transition-colors shadow-inner">
+                            </div>
+                        </div>
+
+                        <!-- Input Total (Khusus Gaji) -->
+                        <div id="wrap-trx-total-only" class="mb-4 hidden">
+                            <label class="block text-xs text-gray-500 mb-1">Total Dibayar</label>
+                            <input type="number" id="trx-total-only" min="0" class="w-full border border-green-200 rounded-lg p-2 text-sm focus:ring-2 focus:ring-green-500 outline-none bg-green-50 focus:bg-white transition-colors shadow-inner">
+                        </div>
+
+                        <!-- Input Foto -->
+                        <div class="mb-4 p-3 border border-gray-200 border-dashed rounded-lg bg-gray-50">
+                            <label class="block text-xs font-semibold text-gray-700 mb-2"><i class="fas fa-camera text-gray-400 mr-1"></i> Foto / Nota <span class="text-[10px] font-normal text-gray-400">(Opsional)</span></label>
+                            <div class="flex items-center gap-3">
+                                <label class="flex-1 flex flex-col items-center justify-center py-2 border border-gray-300 rounded-md cursor-pointer bg-white hover:bg-gray-100 transition-colors shadow-sm">
+                                    <i class="fas fa-upload text-blue-500 mb-1"></i>
+                                    <span class="text-[10px] text-gray-600 font-medium">Pilih Gambar</span>
+                                    <input type="file" id="trx-image" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                                </label>
+                                <div id="image-preview-container" class="hidden relative w-14 h-14 rounded overflow-hidden border border-gray-300 shadow-sm shrink-0">
+                                    <img id="image-preview" class="w-full h-full object-cover">
+                                    <button type="button" onclick="removeImage()" class="absolute top-0 right-0 bg-red-500 bg-opacity-90 text-white w-5 h-5 flex items-center justify-center rounded-bl"><i class="fas fa-times text-[10px]"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btn-trx-submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white rounded-lg p-3 text-sm font-bold transition-all shadow-md active:scale-95"><i class="fas fa-save mr-1"></i> Simpan Transaksi</button>
+                    </form>
+                </div>
+            </div>
             
-            <form id="form-trx" onsubmit="handleTrxSubmit(event)">
-                <div class="mb-3">
-                    <label class="block text-xs text-gray-500 mb-1">Tanggal *</label>
-                    <input type="date" id="trx-date" required class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-gray-50 focus:bg-white transition-colors">
-                </div>
-                <div class="mb-3">
-                    <label class="block text-xs text-gray-500 mb-1">Lokasi Proyek <span class="text-[10px] text-gray-400 font-normal">(Opsional)</span></label>
-                    <input type="text" list="datalist-locations" id="trx-location" placeholder="Ketik atau pilih lokasi..." class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-gray-50 focus:bg-white transition-colors">
-                </div>
-                <div class="mb-4">
-                    <label id="label-trx-name" class="block text-xs text-gray-500 mb-1">Nama Material <span class="text-[10px] text-gray-400 font-normal">(Opsional)</span></label>
-                    <input type="text" id="trx-name" list="datalist-materials" placeholder="Ketik atau pilih..." class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-gray-50 focus:bg-white transition-colors">
+            <!-- Kolom Kanan: Histori Transaksi -->
+            <div class="lg:col-span-7">
+                <div class="flex flex-col gap-3 mb-3">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-semibold text-gray-700"><i class="fas fa-history text-gray-400 mr-2"></i>Histori Transaksi</h3>
+                        <div class="flex gap-1 items-center bg-white rounded-lg shadow-sm border border-gray-200 p-1">
+                            <button onclick="changePage(-1)" class="w-6 h-6 flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded text-xs"><i class="fas fa-chevron-left"></i></button>
+                            <span id="transaksi-page-info" class="text-[10px] font-medium text-gray-600 px-1">Hal 1/1</span>
+                            <button onclick="changePage(1)" class="w-6 h-6 flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded text-xs"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="text" id="search-transaksi" oninput="handleSearchTransaksi(event)" placeholder="Cari data riwayat transaksi..." class="w-full pl-9 pr-4 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm transition-all text-gray-700">
+                    </div>
                 </div>
                 
-                <!-- Kalkulator Cerdas 3 Arah (Material & Bahan) -->
-                <div id="wrap-trx-calc" class="grid grid-cols-3 gap-2 mb-4">
-                    <div>
-                        <label class="block text-[10px] text-gray-500 mb-1">Jumlah</label>
-                        <input type="number" step="any" id="trx-qty" placeholder="Cth: 5" class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-gray-50 focus:bg-white transition-colors">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] text-gray-500 mb-1">Harga Satuan</label>
-                        <input type="number" id="trx-price" min="0" class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-gray-50 focus:bg-white transition-colors">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-semibold text-gray-700 mb-1">Total Harga</label>
-                        <input type="number" id="trx-total" min="0" class="w-full border border-orange-200 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-500 outline-none bg-orange-50 focus:bg-white transition-colors shadow-inner">
-                    </div>
+                <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-gray-200">
+                    <table class="w-full text-left text-sm">
+                        <tbody id="table-all-transaksi" class="divide-y divide-gray-100"></tbody>
+                    </table>
                 </div>
+            </div>
+        </div>
+    </main>
 
-                <!-- Input Total (Khusus Gaji) -->
-                <div id="wrap-trx-total-only" class="mb-4 hidden">
-                    <label class="block text-xs text-gray-500 mb-1">Total Dibayar</label>
-                    <input type="number" id="trx-total-only" min="0" class="w-full border border-green-200 rounded-lg p-2 text-sm focus:ring-2 focus:ring-green-500 outline-none bg-green-50 focus:bg-white transition-colors shadow-inner">
+    <main id="view-ai" class="view-section lg:p-6" style="padding-bottom: 75px !important;">
+        <!-- Container Utama Jendela Chat (Kartu Desktop) -->
+        <div class="flex flex-col h-[calc(100vh-150px)] lg:h-[calc(100vh-180px)] lg:max-w-4xl lg:mx-auto bg-[#f8fafc] lg:bg-white lg:rounded-2xl lg:shadow-md lg:border lg:border-gray-200 relative overflow-hidden">
+            
+            <div class="hidden lg:flex bg-gradient-to-r from-blue-600 to-indigo-600 p-4 items-center gap-3 text-white shadow-sm z-10">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm"><i class="fas fa-robot text-xl"></i></div>
+                <div>
+                    <h3 class="font-bold text-lg leading-tight">Gemini AI Assistant</h3>
+                    <p class="text-xs text-blue-100">Siap menganalisa keuangan proyek Anda</p>
                 </div>
+            </div>
 
-                <!-- Input Foto (Upload Gambar) -->
-                <div class="mb-4 p-3 border border-gray-200 border-dashed rounded-lg bg-gray-50">
-                    <label class="block text-xs font-semibold text-gray-700 mb-2"><i class="fas fa-camera text-gray-400 mr-1"></i> Foto / Nota <span class="text-[10px] font-normal text-gray-400">(Opsional)</span></label>
-                    <div class="flex items-center gap-3">
-                        <label class="flex-1 flex flex-col items-center justify-center py-2 border border-gray-300 rounded-md cursor-pointer bg-white hover:bg-gray-100 transition-colors shadow-sm">
-                            <i class="fas fa-upload text-blue-500 mb-1"></i>
-                            <span class="text-[10px] text-gray-600 font-medium">Pilih Gambar</span>
-                            <input type="file" id="trx-image" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
-                        </label>
-                        <!-- Container Preview -->
-                        <div id="image-preview-container" class="hidden relative w-14 h-14 rounded overflow-hidden border border-gray-300 shadow-sm shrink-0">
-                            <img id="image-preview" class="w-full h-full object-cover">
-                            <button type="button" onclick="removeImage()" class="absolute top-0 right-0 bg-red-500 bg-opacity-90 text-white w-5 h-5 flex items-center justify-center rounded-bl"><i class="fas fa-times text-[10px]"></i></button>
+            <!-- Area Gelembung Pesan -->
+            <div class="flex-1 overflow-y-auto p-4 pb-20 scroll-smooth" id="chat-box-container">
+                <div id="chat-box" class="space-y-4 w-full flex flex-col items-start">
+                    <div class="flex flex-col gap-1 chat-bubble self-start w-full">
+                        <div class="text-[10px] text-gray-400 ml-1 font-medium"><i class="fas fa-robot mr-1"></i>Gemini AI</div>
+                        <div class="bg-blue-50 border border-blue-100 text-blue-800 p-3.5 rounded-2xl rounded-tl-sm text-sm shadow-sm leading-relaxed max-w-[85%] inline-block">
+                            Halo Bos! Saya adalah Asisten AI. Tanya apa saja soal keuangan proyek, akan saya hitung dan analisa otomatis!
                         </div>
                     </div>
                 </div>
-
-                <button type="submit" id="btn-trx-submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white rounded-lg p-3 text-sm font-bold transition-all shadow-md active:scale-95"><i class="fas fa-save mr-1"></i> Simpan Transaksi</button>
-            </form>
-        </div>
-        
-        <!-- Tabel Histori Terpadu dengan Fitur Pencarian -->
-        <div class="flex flex-col gap-3 mb-3">
-            <div class="flex justify-between items-center">
-                <h3 class="font-semibold text-gray-700"><i class="fas fa-history text-gray-400 mr-2"></i>Histori Transaksi</h3>
-                <div class="flex gap-1 items-center bg-white rounded-lg shadow-sm border border-gray-200 p-1">
-                    <button onclick="changePage(-1)" class="w-6 h-6 flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded text-xs"><i class="fas fa-chevron-left"></i></button>
-                    <span id="transaksi-page-info" class="text-[10px] font-medium text-gray-600 px-1">Hal 1/1</span>
-                    <button onclick="changePage(1)" class="w-6 h-6 flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded text-xs"><i class="fas fa-chevron-right"></i></button>
-                </div>
             </div>
             
-            <div class="relative">
-                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
-                <input type="text" id="search-transaksi" oninput="handleSearchTransaksi(event)" placeholder="Cari data riwayat transaksi..." class="w-full pl-9 pr-4 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm transition-all text-gray-700">
+            <!-- Area Input Teks Terkurung -->
+            <div class="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-3 flex gap-2 z-30 lg:px-4 lg:py-4 shadow-[0_-5px_15px_rgba(0,0,0,0.02)]">
+                <input type="text" id="ai-input" placeholder="Tanya total semen bulan ini..." class="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-50 transition-shadow shadow-inner" onkeypress="handleEnter(event)">
+                <button onclick="handleSendChat()" class="w-11 h-11 bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-full flex items-center justify-center shrink-0 shadow-md hover:shadow-lg transition-all active:scale-95">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
             </div>
-        </div>
-        
-        <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-gray-200">
-            <table class="w-full text-left text-sm">
-                <tbody id="table-all-transaksi" class="divide-y divide-gray-100"></tbody>
-            </table>
         </div>
     </main>
 
-    <main id="view-ai" class="view-section">
-        <div class="p-4" style="padding-bottom: 80px;">
-            <div id="chat-box" class="space-y-4">
-                <div class="flex flex-col gap-1 chat-bubble">
-                    <div class="text-[10px] text-gray-400 ml-1 font-medium"><i class="fas fa-robot mr-1"></i>Gemini AI</div>
-                    <div class="bg-blue-50 text-blue-800 p-3.5 rounded-2xl rounded-tl-sm text-sm w-[85%] shadow-sm leading-relaxed">
-                        Halo Bos! Saya adalah Asisten AI. Tanya apa saja soal keuangan proyek, akan saya hitung dan analisa otomatis!
+    <main id="view-pengaturan" class="view-section p-4 lg:p-6">
+        <!-- Wrapper Kartu Besar untuk Desktop -->
+        <div class="lg:max-w-5xl lg:mx-auto lg:bg-white lg:rounded-2xl lg:shadow-md lg:border lg:border-gray-200 lg:p-6 lg:min-h-[calc(100vh-200px)]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:items-start">
+                <div class="lg:col-span-5">
+                    <div class="bg-blue-50 p-4 rounded-xl mb-4 border border-blue-100 text-sm text-blue-800 leading-relaxed shadow-sm">
+                        <strong class="block mb-1"><i class="fas fa-cloud text-blue-600 mr-1"></i> Cloud Sinkronisasi:</strong> 
+                        Masukkan URL Web App Google Apps Script untuk menghubungkan data ke Spreadsheet.
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
+                        <label class="block text-xs font-bold text-gray-700 mb-1">URL Web App Google Apps Script</label>
+                        <input type="text" id="setting-gas-url" placeholder="https://script.google.com/macros/s/..." class="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none mb-3 bg-gray-50 focus:bg-white transition-colors">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="saveGasUrl()" class="w-full bg-gray-800 text-white rounded-lg py-2 text-sm font-medium hover:bg-gray-700 transition flex items-center justify-center shadow-sm"><i class="fas fa-save mr-1"></i> Simpan URL</button>
+                            <button onclick="pullDataFromCloud()" class="w-full bg-indigo-600 text-white rounded-lg py-2 text-sm font-medium hover:bg-indigo-700 transition flex items-center justify-center shadow-sm"><i class="fas fa-cloud-download-alt mr-1"></i> Tarik Data</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
+                        <h3 class="font-semibold mb-2 text-sm text-gray-700 border-b pb-2"><i class="fas fa-sparkles text-amber-500 mr-2"></i>Pengaturan AI Assistant</h3>
+                        <label class="block text-[11px] text-gray-500 mb-1">API Key Gemini Google (Gratis)</label>
+                        <input type="password" id="setting-ai-key" placeholder="Ketik/Paste API Key di sini..." class="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-amber-500 outline-none mb-2 bg-gray-50 focus:bg-white transition-colors">
+                        <button onclick="saveApiKey()" class="w-full bg-amber-500 text-white rounded-lg py-2 text-sm font-medium hover:bg-amber-600 transition flex items-center justify-center shadow-sm"><i class="fas fa-key mr-1"></i> Simpan API Key</button>
                     </div>
                 </div>
-            </div>
-        </div>
-        
-        <div class="fixed bottom-[70px] w-full max-w-md left-1/2 transform -translate-x-1/2 bg-white border-t p-3 flex gap-2 z-30 shadow-[0_-5px_15px_rgba(0,0,0,0.05)]">
-            <input type="text" id="ai-input" placeholder="Tanya total semen bulan ini..." class="flex-1 border border-gray-300 rounded-full px-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-50" onkeypress="handleEnter(event)">
-            <button onclick="handleSendChat()" class="w-11 h-11 bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-full flex items-center justify-center shrink-0 shadow-md hover:shadow-lg transition-all active:scale-95">
-                <i class="fas fa-paper-plane"></i>
-            </button>
-        </div>
-    </main>
 
-    <main id="view-pengaturan" class="view-section p-4">
-        <div class="bg-blue-50 p-4 rounded-xl mb-4 border border-blue-100 text-sm text-blue-800 leading-relaxed shadow-sm">
-            <strong class="block mb-1"><i class="fas fa-cloud text-blue-600 mr-1"></i> Cloud Sinkronisasi:</strong> 
-            Masukkan URL Web App Google Apps Script untuk menghubungkan data ke Spreadsheet.
-        </div>
-        
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-            <label class="block text-xs font-bold text-gray-700 mb-1">URL Web App Google Apps Script</label>
-            <input type="text" id="setting-gas-url" placeholder="https://script.google.com/macros/s/..." class="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none mb-3 bg-gray-50 focus:bg-white transition-colors">
-            <div class="grid grid-cols-2 gap-2">
-                <button onclick="saveGasUrl()" class="w-full bg-gray-800 text-white rounded-lg py-2 text-sm font-medium hover:bg-gray-700 transition flex items-center justify-center shadow-sm"><i class="fas fa-save mr-1"></i> Simpan URL</button>
-                <button onclick="pullDataFromCloud()" class="w-full bg-indigo-600 text-white rounded-lg py-2 text-sm font-medium hover:bg-indigo-700 transition flex items-center justify-center shadow-sm"><i class="fas fa-cloud-download-alt mr-1"></i> Tarik Data</button>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-            <h3 class="font-semibold mb-2 text-sm text-gray-700 border-b pb-2"><i class="fas fa-sparkles text-amber-500 mr-2"></i>Pengaturan AI Assistant</h3>
-            <label class="block text-[11px] text-gray-500 mb-1">API Key Gemini Google (Gratis)</label>
-            <input type="password" id="setting-ai-key" placeholder="Ketik/Paste API Key di sini..." class="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-amber-500 outline-none mb-2 bg-gray-50 focus:bg-white transition-colors">
-            <button onclick="saveApiKey()" class="w-full bg-amber-500 text-white rounded-lg py-2 text-sm font-medium hover:bg-amber-600 transition flex items-center justify-center shadow-sm"><i class="fas fa-key mr-1"></i> Simpan API Key</button>
-        </div>
-
-        <!-- Daftar Master (Hanya Baca dari Spreadsheet) -->
-        <div class="space-y-4 mb-6">
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
-                <h3 class="font-semibold mb-2 text-sm text-gray-700 border-b pb-2 flex justify-between"><span><i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Lokasi Proyek</span></h3>
-                <div id="list-locations" class="flex flex-wrap gap-2"></div>
-            </div>
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
-                <h3 class="font-semibold mb-2 text-sm text-gray-700 border-b pb-2 flex justify-between"><span><i class="fas fa-boxes text-orange-500 mr-2"></i>Master Material</span></h3>
-                <div id="list-materials" class="flex flex-wrap gap-2"></div>
-            </div>
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
-                <h3 class="font-semibold mb-2 text-sm text-gray-700 border-b pb-2 flex justify-between"><span><i class="fas fa-hammer text-purple-500 mr-2"></i>Bahan Bangunan</span></h3>
-                <div id="list-supplies" class="flex flex-wrap gap-2"></div>
-            </div>
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
-                <h3 class="font-semibold mb-2 text-sm text-gray-700 border-b pb-2 flex justify-between"><span><i class="fas fa-users text-green-500 mr-2"></i>Gaji Tukang</span></h3>
-                <div id="list-workers" class="flex flex-wrap gap-2"></div>
-            </div>
-            <div class="text-[10px] text-gray-400 text-center italic mt-2">
-                *Data Master hanya bisa ditambah/dihapus melalui Google Spreadsheet. Klik tombol "Tarik Data" di atas untuk memuat ulang daftar.
+                <!-- Daftar Master (Hanya Baca dari Spreadsheet) -->
+                <div class="lg:col-span-7 space-y-4 mb-6">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+                        <h3 class="font-semibold mb-2 text-sm text-gray-700 border-b pb-2 flex justify-between"><span><i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>Lokasi Proyek</span></h3>
+                        <div id="list-locations" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+                        <h3 class="font-semibold mb-2 text-sm text-gray-700 border-b pb-2 flex justify-between"><span><i class="fas fa-boxes text-orange-500 mr-2"></i>Master Material</span></h3>
+                        <div id="list-materials" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+                        <h3 class="font-semibold mb-2 text-sm text-gray-700 border-b pb-2 flex justify-between"><span><i class="fas fa-hammer text-purple-500 mr-2"></i>Bahan Bangunan</span></h3>
+                        <div id="list-supplies" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
+                        <h3 class="font-semibold mb-2 text-sm text-gray-700 border-b pb-2 flex justify-between"><span><i class="fas fa-users text-green-500 mr-2"></i>Gaji Tukang</span></h3>
+                        <div id="list-workers" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div class="text-[10px] text-gray-400 text-center italic mt-2">
+                        *Data Master hanya bisa ditambah/dihapus melalui Google Spreadsheet. Klik tombol "Tarik Data" di atas untuk memuat ulang daftar.
+                    </div>
+                </div>
             </div>
         </div>
     </main>
@@ -317,7 +342,7 @@
     </div>
 
     <!-- Navigasi Bawah Terpadu -->
-    <nav class="fixed bottom-0 w-full max-w-md bg-white border-t border-gray-200 flex justify-around pb-4 pt-2 px-1 shadow-[0_-5px_15px_rgba(0,0,0,0.05)] z-40">
+    <nav class="fixed bottom-0 w-full max-w-md md:max-w-3xl lg:max-w-5xl left-1/2 transform -translate-x-1/2 bg-white border-t border-gray-200 flex justify-around pb-4 pt-2 px-1 shadow-[0_-5px_15px_rgba(0,0,0,0.05)] z-40">
         <button onclick="switchView('dashboard')" class="nav-btn flex flex-col items-center p-2 text-gray-400 hover:text-blue-600 transition-colors" data-target="dashboard"><i class="fas fa-chart-pie text-lg mb-1"></i><span class="text-[9px] font-medium">Dashboard</span></button>
         <button onclick="switchView('transaksi')" class="nav-btn flex flex-col items-center p-2 text-gray-400 hover:text-blue-600 transition-colors" data-target="transaksi"><i class="fas fa-edit text-lg mb-1"></i><span class="text-[9px] font-medium">Transaksi</span></button>
         <button onclick="switchView('ai')" class="nav-btn flex flex-col items-center p-2 text-gray-400 hover:text-indigo-500 transition-colors" data-target="ai"><i class="fas fa-robot text-lg mb-1"></i><span class="text-[9px] font-medium">AI Chat</span></button>
@@ -335,7 +360,7 @@
     let appData = {
         transactions: { material: [], gaji: [], bahan: [] },
         settings: { locations: ['Proyek Utama'], materials: [{name: 'Semen', unit: 'sak'}], workers: ['Pak Budi'], supplies: [{name: 'Paku', unit: 'kg'}] },
-        gasUrl: ''
+        gasUrl: 'https://script.google.com/macros/s/AKfycbxs_4Dzu8PQlWOKvN6ThN8e-iWgkzDQUl71nhIzH-NMLKyousNP-x9BXw0_eRK8a4lhtA/exec' // Default URL
     };
 
     let currentDashboardLocation = 'Semua';
@@ -348,7 +373,6 @@
     let searchDashboardQuery = '';
     let searchTransaksiQuery = '';
     
-    // Variabel penampung gambar
     let currentImageBase64 = null;
 
     const formatRp = (angka) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka || 0);
@@ -360,9 +384,13 @@
     };
 
     function initApp() {
-        // MENGGUNAKAN KEY KHUSUS APP 2 
         const savedData = localStorage.getItem('kontraktorData_app2');
-        if (savedData) appData = JSON.parse(savedData);
+        if (savedData) {
+            appData = JSON.parse(savedData);
+            if (!appData.gasUrl) {
+                appData.gasUrl = 'https://script.google.com/macros/s/AKfycbxs_4Dzu8PQlWOKvN6ThN8e-iWgkzDQUl71nhIzH-NMLKyousNP-x9BXw0_eRK8a4lhtA/exec';
+            }
+        }
         
         const today = new Date().toISOString().split('T')[0];
         document.getElementById('trx-date').value = today;
@@ -375,7 +403,6 @@
         updateUI();
         switchView('dashboard');
         
-        // Coba sinkronisasi senyap jika online
         if (appData.gasUrl && navigator.onLine) setTimeout(() => syncData(true), 2000);
     }
 
@@ -483,18 +510,17 @@
                 if(tx.unit && !summary[tx.name].unit) summary[tx.name].unit = tx.unit;
             });
             const container = document.getElementById(containerId);
-            if(Object.keys(summary).length === 0) container.innerHTML = `<div class="text-center text-xs text-gray-400 py-4 bg-gray-50 rounded-lg">Tidak ada data sesuai filter/pencarian</div>`;
+            if(Object.keys(summary).length === 0) container.innerHTML = `<div class="text-center text-xs text-gray-400 py-4 bg-gray-50 rounded-lg lg:col-span-2">Tidak ada data sesuai filter/pencarian</div>`;
             else {
                 container.innerHTML = Object.keys(summary).map(name => {
                     let subText = type === 'gaji' ? `Dibayar: <span class="font-bold text-gray-700">${summary[name].count} kali</span>` : `Terkumpul: <span class="font-bold text-gray-700">${summary[name].count} ${summary[name].unit}</span>`;
-                    return `<div onclick="showItemHistory('${type}', '${name}')" class="flex justify-between items-center py-3 px-3 cursor-pointer rounded-lg hover:bg-blue-50 transition group border-b border-gray-50 last:border-0"><div><p class="font-medium text-sm text-gray-800">${name || 'Tidak Bernama'}</p><p class="text-[10px] text-gray-500">${subText}</p></div><div class="flex items-center gap-3"><span class="font-semibold text-sm text-gray-800">${formatRp(summary[name].cost)}</span><i class="fas fa-chevron-right text-gray-300 text-xs"></i></div></div>`;
+                    return `<div onclick="showItemHistory('${type}', '${name}')" class="flex justify-between items-center py-3 px-3 cursor-pointer rounded-lg hover:bg-blue-50 transition group border border-gray-100 bg-white shadow-sm"><div><p class="font-medium text-sm text-gray-800">${name || 'Tidak Bernama'}</p><p class="text-[10px] text-gray-500">${subText}</p></div><div class="flex items-center gap-3"><span class="font-semibold text-sm text-gray-800">${formatRp(summary[name].cost)}</span><i class="fas fa-chevron-right text-gray-300 text-xs"></i></div></div>`;
                 }).join('');
             }
         };
 
         renderRincian('material', 'dash-detail-material'); renderRincian('gaji', 'dash-detail-gaji'); renderRincian('bahan', 'dash-detail-bahan');
 
-        // Render Rincian Keseluruhan (Semua)
         const summarySemua = {};
         ['material', 'gaji', 'bahan'].forEach(type => {
             getFilteredTx(type).forEach(tx => {
@@ -506,14 +532,14 @@
         });
 
         const containerSemua = document.getElementById('dash-detail-semua');
-        if(Object.keys(summarySemua).length === 0) containerSemua.innerHTML = `<div class="text-center text-xs text-gray-400 py-4 bg-gray-50 rounded-lg">Tidak ada data sesuai filter/pencarian</div>`;
+        if(Object.keys(summarySemua).length === 0) containerSemua.innerHTML = `<div class="text-center text-xs text-gray-400 py-4 bg-gray-50 rounded-lg lg:col-span-2">Tidak ada data sesuai filter/pencarian</div>`;
         else {
             const sortedKeys = Object.keys(summarySemua).sort((a,b) => summarySemua[b].cost - summarySemua[a].cost);
             containerSemua.innerHTML = sortedKeys.map(k => {
                 let item = summarySemua[k];
                 let subText = item.type === 'gaji' ? `Dibayar: <span class="font-bold text-gray-700">${item.count} kali</span>` : `Terkumpul: <span class="font-bold text-gray-700">${item.count} ${item.unit}</span>`;
                 let badgeColor = item.type === 'gaji' ? 'bg-green-100 text-green-700' : item.type === 'material' ? 'bg-orange-100 text-orange-700' : 'bg-purple-100 text-purple-700';
-                return `<div onclick="showItemHistory('${item.type}', '${item.name}')" class="flex justify-between items-center py-3 px-3 cursor-pointer rounded-lg hover:bg-blue-50 transition group border-b border-gray-50 last:border-0"><div><p class="font-medium text-sm text-gray-800">${item.name || 'Tidak Bernama'} <span class="ml-1 px-1.5 py-0.5 rounded text-[8px] uppercase font-bold ${badgeColor}">${item.type}</span></p><p class="text-[10px] text-gray-500">${subText}</p></div><div class="flex items-center gap-3"><span class="font-semibold text-sm text-gray-800">${formatRp(item.cost)}</span><i class="fas fa-chevron-right text-gray-300 text-xs"></i></div></div>`;
+                return `<div onclick="showItemHistory('${item.type}', '${item.name}')" class="flex justify-between items-center py-3 px-3 cursor-pointer rounded-lg hover:bg-blue-50 transition group border border-gray-100 bg-white shadow-sm"><div><p class="font-medium text-sm text-gray-800">${item.name || 'Tidak Bernama'} <span class="ml-1 px-1.5 py-0.5 rounded text-[8px] uppercase font-bold ${badgeColor}">${item.type}</span></p><p class="text-[10px] text-gray-500">${subText}</p></div><div class="flex items-center gap-3"><span class="font-semibold text-sm text-gray-800">${formatRp(item.cost)}</span><i class="fas fa-chevron-right text-gray-300 text-xs"></i></div></div>`;
             }).join('');
         }
     }
@@ -542,7 +568,6 @@
                 let tagLokasi = (currentDashboardLocation === 'Semua' && tx.location) ? `<span class="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded ml-2"><i class="fas fa-map-marker-alt"></i> ${tx.location}</span>` : '';
                 let detailText = type === 'gaji' ? `<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-[10px] font-medium"><i class="fas fa-check-circle mr-1"></i>Sukses Dibayar</span>` : `Jml: <span class="font-bold text-gray-700">${tx.qty} ${tx.unit||''}</span> <span class="text-gray-300 mx-1">|</span> @${formatRp(tx.price)}`;
                 
-                // Jika punya gambar
                 let imgHtml = tx.image ? `<a href="${tx.image}" target="_blank" class="mt-2 text-[10px] bg-blue-50 text-blue-600 px-2 py-1 rounded inline-flex items-center gap-1 border border-blue-200 hover:bg-blue-100"><i class="fas fa-image"></i> Lihat Foto Bukti</a>` : '';
 
                 return `
@@ -611,7 +636,6 @@
         }
     }
 
-    // Fungsi Kompresi Foto/Gambar agar tidak berat di HP
     function handleImageUpload(e) {
         const file = e.target.files[0];
         if(!file) return;
@@ -621,7 +645,7 @@
             const img = new Image();
             img.onload = function() {
                 const canvas = document.createElement('canvas');
-                const MAX_WIDTH = 800; // Kompres ukuran maksimal
+                const MAX_WIDTH = 800; 
                 const MAX_HEIGHT = 800;
                 let width = img.width;
                 let height = img.height;
@@ -633,7 +657,6 @@
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, width, height);
                 
-                // Ubah menjadi string base64 dengan kualitas 60%
                 currentImageBase64 = canvas.toDataURL('image/jpeg', 0.6); 
                 
                 document.getElementById('image-preview').src = currentImageBase64;
@@ -670,20 +693,18 @@
             newTx.total = parseFloat(document.getElementById(`trx-total-only`).value) || 0;
         }
 
-        // Tambahkan data foto jika ada
         if (currentImageBase64) {
             newTx.image = currentImageBase64;
         }
 
         appData.transactions[type].push(newTx); saveData(); 
         
-        // Reset formulir HANYA untuk barang, biarkan tanggal & lokasi tetap ada
         document.getElementById('trx-name').value = '';
         document.getElementById('trx-qty').value = '';
         document.getElementById('trx-price').value = '';
         document.getElementById('trx-total').value = '';
         document.getElementById('trx-total-only').value = '';
-        removeImage(); // Hapus pratinjau gambar
+        removeImage();
         
         showToast('Data berhasil disimpan!');
         if(appData.gasUrl && navigator.onLine) syncData(true);
@@ -721,7 +742,6 @@
             let detailJml = (tx.type === 'gaji') ? '' : `<span class="font-bold text-gray-700">${tx.qty}</span> <span class="text-gray-400">${tx.unit||''}</span> <span class="mx-1 text-gray-300">|</span> `;
             let tagLokasi = `<span class="bg-white border border-gray-100 px-1.5 py-0.5 rounded shadow-sm text-[9px] text-blue-600 font-medium"><i class="fas fa-map-marker-alt"></i> ${tx.location||'Umum'}</span>`;
             
-            // Ikon penanda ada lampiran foto
             let iconLampiran = tx.image ? `<i class="fas fa-paperclip text-blue-400 ml-1" title="Ada Foto Bukti"></i>` : '';
 
             return `
@@ -764,7 +784,11 @@
         else { localStorage.removeItem('gemini_api_key_app2'); showToast('API Key Gemini Dihapus.'); }
     }
     function handleEnter(e) { if(e.key === 'Enter') handleSendChat(); }
-    function scrollToChatBottom() { const chatBox = document.getElementById('chat-box'); setTimeout(() => { chatBox.parentElement.scrollTop = chatBox.parentElement.scrollHeight; }, 100); }
+    
+    function scrollToChatBottom() { 
+        const container = document.getElementById('chat-box-container'); 
+        if(container) { setTimeout(() => { container.scrollTop = container.scrollHeight; }, 100); }
+    }
 
     function appendChatBubble(role, text, id = null) {
         const chatBox = document.getElementById('chat-box');
@@ -772,12 +796,12 @@
         if(id) bubble.id = id;
         
         if(role === 'user') {
-            bubble.className = "flex flex-col gap-1 items-end chat-bubble";
-            bubble.innerHTML = `<div class="text-[10px] text-gray-400 mr-1 font-medium">Anda</div><div class="bg-indigo-600 text-white p-3.5 rounded-2xl rounded-tr-sm text-sm w-[85%] shadow-sm leading-relaxed">${text}</div>`;
+            bubble.className = "flex flex-col gap-1 items-end chat-bubble self-end w-full";
+            bubble.innerHTML = `<div class="text-[10px] text-gray-400 mr-1 font-medium">Anda</div><div class="bg-indigo-600 text-white p-3.5 rounded-2xl rounded-tr-sm text-sm max-w-[85%] shadow-sm leading-relaxed inline-block">${text}</div>`;
         } else {
-            bubble.className = "flex flex-col gap-1 chat-bubble";
+            bubble.className = "flex flex-col gap-1 chat-bubble self-start w-full";
             const formattedText = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\*(.*?)\*/g, '<i>$1</i>').replace(/\n/g, '<br>');
-            bubble.innerHTML = `<div class="text-[10px] text-gray-400 ml-1 font-medium"><i class="fas fa-robot mr-1"></i>Gemini AI</div><div class="bg-blue-50 text-blue-800 p-3.5 rounded-2xl rounded-tl-sm text-sm w-[85%] shadow-sm leading-relaxed">${formattedText}</div>`;
+            bubble.innerHTML = `<div class="text-[10px] text-gray-400 ml-1 font-medium"><i class="fas fa-robot mr-1"></i>Gemini AI</div><div class="bg-blue-50 border border-blue-100 text-blue-800 p-3.5 rounded-2xl rounded-tl-sm text-sm max-w-[85%] shadow-sm leading-relaxed inline-block">${formattedText}</div>`;
         }
         chatBox.appendChild(bubble); scrollToChatBottom();
     }
@@ -791,7 +815,13 @@
 
         appendChatBubble('user', text); inputEl.value = '';
         const loadingId = 'loading-' + Date.now();
-        appendChatBubble('ai', '<i class="fas fa-circle-notch fa-spin mr-2"></i>Mencari Server AI...', loadingId);
+        
+        const loadBubble = document.createElement('div');
+        loadBubble.id = loadingId;
+        loadBubble.className = "flex flex-col gap-1 chat-bubble self-start w-full";
+        loadBubble.innerHTML = `<div class="text-[10px] text-gray-400 ml-1 font-medium"><i class="fas fa-robot mr-1"></i>Gemini AI</div><div class="bg-blue-50 border border-blue-100 text-blue-800 p-3.5 rounded-2xl rounded-tl-sm text-sm max-w-[85%] shadow-sm leading-relaxed inline-block"><i class="fas fa-circle-notch fa-spin mr-2"></i>Mencari Server AI...</div>`;
+        document.getElementById('chat-box').appendChild(loadBubble);
+        scrollToChatBottom();
 
         try {
             let summaryText = "Rangkuman Data Transaksi Proyek:\n";
@@ -842,7 +872,7 @@
             for (let i = 0; i < topModels.length; i++) {
                 let aiName = topModels[i].name;
                 const loadEl = document.getElementById(loadingId);
-                if(loadEl) loadEl.innerHTML = `<div class="text-[10px] text-gray-400 ml-1 font-medium"><i class="fas fa-robot mr-1"></i>Gemini AI</div><div class="bg-blue-50 text-blue-800 p-3.5 rounded-2xl rounded-tl-sm text-sm w-[85%] shadow-sm leading-relaxed"><i class="fas fa-circle-notch fa-spin mr-2"></i>Mencoba server ${aiName.replace('models/','')}...</div>`;
+                if(loadEl) loadEl.innerHTML = `<div class="text-[10px] text-gray-400 ml-1 font-medium"><i class="fas fa-robot mr-1"></i>Gemini AI</div><div class="bg-blue-50 border border-blue-100 text-blue-800 p-3.5 rounded-2xl rounded-tl-sm text-sm max-w-[85%] shadow-sm leading-relaxed inline-block"><i class="fas fa-circle-notch fa-spin mr-2"></i>Mencoba server ${aiName.replace('models/','')}...</div>`;
 
                 try {
                     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${aiName}:generateContent?key=${apiKey}`, {
@@ -899,14 +929,10 @@
             const result = await response.json();
             
             if(result.status === 'success') { 
-                // Data kembali dari server. URL Gambar lokal (Base64) sudah diganti jadi Link Google Drive!
                 appData.transactions = result.data; 
-                
-                // BARIS BARU: Tangkap Data Master dari Spreadsheet dan paksa timpa data default bawaan aplikasi!
                 if(result.settings) {
                     appData.settings = result.settings;
                 }
-                
                 saveData(); 
                 if(!isSilent) showToast('Aplikasi tersinkron!'); 
             } 
