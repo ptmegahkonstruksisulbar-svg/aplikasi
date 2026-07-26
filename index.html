@@ -901,6 +901,12 @@
             if(result.status === 'success') { 
                 // Data kembali dari server. URL Gambar lokal (Base64) sudah diganti jadi Link Google Drive!
                 appData.transactions = result.data; 
+                
+                // BARIS BARU: Tangkap Data Master dari Spreadsheet dan paksa timpa data default bawaan aplikasi!
+                if(result.settings) {
+                    appData.settings = result.settings;
+                }
+                
                 saveData(); 
                 if(!isSilent) showToast('Aplikasi tersinkron!'); 
             } 
